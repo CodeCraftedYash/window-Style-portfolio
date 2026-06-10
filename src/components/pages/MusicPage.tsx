@@ -17,7 +17,7 @@ const isPlaying = useMusicStore(s=>s.isPlaying);
  const duration = currentSong?.duration ?? "0:00";
   return (
     <div className="relative">
-      <div className="relative h-100 md:h-145">
+      <div className="relative h-122 md:h-145">
         <img
           className=" absolute rounded-xl overflow-hidden h-full w-full -z-10"
           src={bg}
@@ -42,6 +42,7 @@ const isPlaying = useMusicStore(s=>s.isPlaying);
               />
             ))}
           </div>
+          <div className="h-1 w-full"></div>
           <MusicController />
         </div>
       </div>
