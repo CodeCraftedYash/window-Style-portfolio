@@ -14,10 +14,10 @@ const currentIndex = useMusicStore(
 );
 const currentSong = musics[currentIndex];
 const isPlaying = useMusicStore(s=>s.isPlaying);
-  const duration = musics[(currentSong ? currentSong.id : 1) - 1].duration;
+ const duration = currentSong?.duration ?? "0:00";
   return (
     <div className="relative">
-      <div className="relative h-115 md:h-145">
+      <div className="relative h-100 md:h-145">
         <img
           className=" absolute rounded-xl overflow-hidden h-full w-full -z-10"
           src={bg}
@@ -35,9 +35,9 @@ const isPlaying = useMusicStore(s=>s.isPlaying);
           <div className="flex flex-col gap-2 overflow-y-scroll h-50 md:h-70 border-y border-white">
             {musics.map((item, index) => (
               <SongCard
-                id={item.id}
                 title={language === "en" ? item.titleEn : item.titleRu}
                 key={index}
+                index={index}
                 currentIndex={currentIndex}
               />
             ))}

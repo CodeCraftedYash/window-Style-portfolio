@@ -1,24 +1,24 @@
 import { useMusicStore } from "../../store/playerStore";
 
 interface Props {
-  id: number;
-  title: string | undefined;
-  currentIndex:number;
+  index: number;
+  title: string;
+  currentIndex: number;
 }
 
-export default function SongCard({ id, title="music", currentIndex }: Props) {
+export default function SongCard({title="music",index, currentIndex }: Props) {
   const playSong = useMusicStore((state) => state.playSong);
   return (
     <div
       className="py-1 px-1 flex flex-nowrap gap-4 border-y text-white border-white/50 hover:bg-[#05f28b60] transition-all duration-100 ease-in-out hover:cursor-pointer"
       style={{
-        backgroundColor: currentIndex === id ? "#05124f60" : "",
+        backgroundColor: currentIndex === index? "#05124f60" : "",
       }}
-      onClick={()=>playSong(id)}
+      onClick={()=>{console.log("clicked", index); playSong(index)}}
     >
       <span
         className=""
-        style={{ opacity: currentIndex === id ? "100%" : "0%" }}
+        style={{ opacity: currentIndex === index? "100%" : "0%" }}
       >
         ⏸️
       </span>

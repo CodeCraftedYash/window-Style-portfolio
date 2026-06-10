@@ -22,11 +22,13 @@ export const useMusicStore = create<MusicState>(
     isPlaying: false,
 
     playSong: (index) => {
+      console.log("received", index);
       const current = get().sound;
 
       current?.stop();
 
       const song = musics[index];
+ console.log("song", song);
 
       const sound = new Howl({
         src: [song.src],

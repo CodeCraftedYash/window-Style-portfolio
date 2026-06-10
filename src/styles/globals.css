@@ -63,7 +63,7 @@ body {
   z-index: 10;
   width: 50%;
   margin: auto;
-  min-height: 500px;
+  min-height: 400px;
 
   border-radius: 12px;
   backdrop-filter: blur(18px);
@@ -786,7 +786,7 @@ body {
 @media (width< 430px) {
   .window {
     width: 95%;
-    height: 90vh;
+    padding-bottom: 5px;
     overflow-y: scroll;
     scroll-behavior: smooth;
     scrollbar-width: 20px;
@@ -808,7 +808,7 @@ body {
 
 @media (width< 768px){
  .window{
-  width:80%;
+  width:100%;
  }
 }
 
