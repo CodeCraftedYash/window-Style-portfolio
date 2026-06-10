@@ -5,6 +5,7 @@ import { CgLoadbarSound } from "react-icons/cg";
 import { TbBoomFilled } from "react-icons/tb";
 import { useMusicStore } from "../../store/playerStore";
 import { musics } from "../../data/musics";
+import { IoPauseOutline } from "react-icons/io5";
 export default function MusicController() {
   const currentIndex = useMusicStore(
     (state) => state.currentIndex
@@ -790,7 +791,8 @@ export default function MusicController() {
         <div className="absolute top-[28%] left-[32%] w-[60%] h-[45%] text-white">
           <div className="flex w-full items-center justify-between">
             <h2 className="flex items-center gap-1 text-[8px] md:text-[12px] tracking-[3px] font-bold animate-pulse">
-              <FaPlay /> Playing
+              {isPlaying ? <FaPlay/>: <IoPauseOutline/>
+} Playing
             </h2>
             <div className="flex flex-nowrap gap-1 bg-[#2c65a1d3] px-4 rounded-xl w-fit  text-[8px] md:text-[14px] mr-1 mt-1">
               <TbBoomFilled />

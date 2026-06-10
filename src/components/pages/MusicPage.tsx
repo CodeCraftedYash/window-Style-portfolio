@@ -36,9 +36,9 @@ const isPlaying = useMusicStore(s=>s.isPlaying);
             {musics.map((item, index) => (
               <SongCard
                 id={item.id}
-                src={item.src}
                 title={language === "en" ? item.titleEn : item.titleRu}
                 key={index}
+                currentIndex={currentIndex}
               />
             ))}
           </div>
