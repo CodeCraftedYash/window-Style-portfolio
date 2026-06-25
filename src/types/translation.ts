@@ -27,4 +27,8 @@ export interface Translation {
   card4Label:string;
   card4Body:string;
   album:string;
+
+  notesTitle:string;
+  create:string;
+  delete:string;
 }

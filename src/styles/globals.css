@@ -16,7 +16,9 @@
   --title-bar-gradient: to bottom, #3a8fd4, #1a5fa8;
   --title-bar-gradient-night: to bottom, #111E53, #080E33;
   font-size: 12px;
-  color:#05f28b60
+  --notes-header-box:#76c4fc;
+  --notes-header-box-shadow: #76b6ff;
+  --old-gray:#b1adad;
 }
 
 .night {
@@ -29,6 +31,8 @@
   --text-main: #c8e0ff;
 
   --card-bg: rgba(10, 20, 70, 0.55);
+  --notes-header-box: #13246D;
+  --notes-header-box-shadow: #1e3081;
 }
 * {
   box-sizing: border-box;
@@ -874,4 +878,8 @@ body {
   to{
     transform: rotate(360deg);
   }
+}
+
+.gradiant-note {
+  background-image: radial-gradient(#cbe6ec,#00D3FE,#05A6DC);
 }

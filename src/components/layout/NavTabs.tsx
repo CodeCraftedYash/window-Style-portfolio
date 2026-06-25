@@ -22,7 +22,8 @@ export default function NavTabs({
     "hobbies",
     "gallery",
     "about",
-    "music"
+    "music",
+    "notes"
   ] as const;
 
   return (

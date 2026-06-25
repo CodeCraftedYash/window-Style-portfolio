@@ -14,6 +14,7 @@ import Clouds from "./components/background/Clouds";
 import Ground from "./components/background/Ground";
 import { useTranslation } from "./hooks/useTranslation";
 import MusicPage from "./components/pages/MusicPage";
+import NotesPage from "./components/pages/NotesPage";
 
 function App() {
   const language: "en" | "ru" = usePortfolioStore((state) => state.language);
@@ -57,6 +58,8 @@ function App() {
               {activeTab === "about" && <AboutPage t={t}/>}
 
               {activeTab === "music" && <MusicPage language={language} t={t}/>}
+
+              {activeTab === "notes" && <NotesPage t={t}/>}
             </div>
           </div>
             <div className="w-full bg-footer border-t border-white/40  h-24 ">

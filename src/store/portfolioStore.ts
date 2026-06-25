@@ -7,14 +7,16 @@ type Tab =
   | "hobbies"
   | "gallery"
   | "about"
-  | "music";
+  | "music"
+  | "notes"
 
   type Page =
   | "home"
   | "hobbies"
   | "gallery"
   | "about"
-  | "music";
+  | "music"
+  | "notes"
   
 interface PortfolioStore {
   language: Language;

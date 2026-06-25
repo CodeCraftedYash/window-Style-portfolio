@@ -14,7 +14,8 @@ export const translations: Record<
     "🎨 hobbies",
     "🖼️ gallery",
     "👤 about",
-    "🎵 music"
+    "🎵 music",
+    "📒 notes"
   ],
 
   homeTitle: "Hello! I'm Fenya 👋",
@@ -41,6 +42,10 @@ export const translations: Record<
   card4Label:"CONTACT",
   card4Body:"Want to chat, collab, or just say hi? Find me via any social link in the sidebar — I'd love to hear from you! 💌",
   album:"Album",
+
+  notesTitle:"Note Pad",
+  create:"create",
+  delete:"delete",
 },
  ru: {
   windowTitle: "сайт Феньи",
@@ -52,7 +57,8 @@ export const translations: Record<
     "🎨 хобби",
     "🖼️ галерея",
     "👤 обо мне",
-    "🎵 музыка"
+    "🎵 музыка",
+    "📒 примечания"
   ],
 
   homeTitle: "Привет! Я Феня 👋",
@@ -81,6 +87,10 @@ export const translations: Record<
   card3Body:"Я занимаюсь творчеством с самого детства. Два года назад я начал свой YouTube-канал, чтобы делиться туториалами, креативными влогами и своей жизнью — и с тех пор ни разу не пожалел об этом.",
   card4Label:"КОНТАКТЫ",
   card4Body:"Хочешь пообщаться, сколлаборировать или просто поздороваться? Напиши мне через любую соцсеть из сайдбара! 💌",
-  album:"альбом"
+  album:"альбом",
+
+  notesTitle:"Блокнот для заметок",
+  create:"создавать",
+  delete:"удалить",
 }
 };
