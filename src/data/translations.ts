@@ -5,8 +5,8 @@ export const translations: Record<
   Translation
 > = {
   en: {
-  windowTitle: "Fenya's Website",
-  addressBar: "🌐 феня",
+  windowTitle: "Yash's Website",
+  addressBar: "🌐 yash",
   ytButton: "Visit My Channel",
 
   tabs: [
@@ -18,27 +18,27 @@ export const translations: Record<
     "📒 notes"
   ],
 
-  homeTitle: "Hello! I'm Fenya 👋",
+  homeTitle: "Hello! I'm Yash 👋",
   hobbiesTitle: "My Hobbies 🎨",
   galleryTitle: "Gallery 🖼️",
   aboutTitle: "About Me 🌸",
 
   bioPara:
-    "🟢 I'm 16 years old and I've been running my own YouTube channel for two years. I make things with my hands, write stories, and compose music — creativity is just how I breathe.",
+    "🟢 I'm Yash and I'm 21 years old. I want to be happy and find things that makes me happy. I am really interested in engineering because it let's me solve whatever problems arise and also I can create stuffs that help me express who I am.",
 
   card1Label: "ABOUT",
-  card1Body: "Crafter, writer, composer. I knit, embroider, sew, weave bracelets and pour my heart into every project. Welcome to my little world! 🌸",
+  card1Body: "Crafter, writer, composer. I code, draw, write, listen to music and pour my heart into every project. Welcome to my little world! 🌸",
 
   card2Label: "ON MY CHANNEL",
-  card2Body: "Craft tutorials, process videos, and original soundtracks — two years of making and counting. Come watch! ▶️",
-  sideName: "Fenya",
-  sideSub: "crafter / creator",
-  sideInfo:["🟢 status : creating ✨","🎬 crafter & YouTuber","📍 age 16 🌸"],
-  footer: "✦ made with ♥ for Fenya ✦",
+  card2Body: "My channel is My Diary where I'll document my journey. Come watch! ▶️",
+  sideName: "Yash",
+  sideSub: "programmer / creator",
+  sideInfo:["🟢 status : creating ✨","🎬 crafter & programmer","📍 age 21 🌸"],
+  footer: "✦ made with ♥ by Yash ✦",
 
-  aboutIntro :"🟢 Hi! I'm Fenya — a 16-year-old creator who loves making things with her hands and sharing the process with the world.",
+  aboutIntro :"🟢 Hi! I'm Yash — a 21-year-old creator who loves making things with my hands and sharing the process with the world.",
   card3Label : "MY STORY",
-  card3Body:"I've been crafting since I was little. Two years ago I started my YouTube channel to share tutorials and creative vlogs and about my life — and I've never looked back.",
+  card3Body:"I've been programming since I was in school. I really wish to explore the world and solve the problems I encounter.",
   card4Label:"CONTACT",
   card4Body:"Want to chat, collab, or just say hi? Find me via any social link in the sidebar — I'd love to hear from you! 💌",
   album:"Album",
@@ -47,10 +47,10 @@ export const translations: Record<
   create:"create",
   delete:"delete",
 },
- ru: {
-  windowTitle: "сайт Феньи",
-  addressBar: "🌐 феня",
-  ytButton: "На мой канал",
+ru: {
+  windowTitle: "Сайт Яша",
+  addressBar: "🌐 yash",
+  ytButton: "Посетить мой канал",
 
   tabs: [
     "🏠 главная",
@@ -58,39 +58,51 @@ export const translations: Record<
     "🖼️ галерея",
     "👤 обо мне",
     "🎵 музыка",
-    "📒 примечания"
+    "📒 заметки"
   ],
 
-  homeTitle: "Привет! Я Феня 👋",
+  homeTitle: "Привет! Я Яш 👋",
   hobbiesTitle: "Мои хобби 🎨",
   galleryTitle: "Галерея 🖼️",
   aboutTitle: "Обо мне 🌸",
 
   bioPara:
-    "🟢 Мне 16 лет, и я веду собственный YouTube-канал уже два года. Я создаю вещи своими руками, пишу истории и сочиняю музыку — творчество для меня как дыхание.",
+    "🟢 Меня зовут Яш, мне 21 год. Я хочу быть счастливым и находить то, что приносит мне счастье. Меня очень увлекает инженерия, потому что она позволяет решать любые возникающие проблемы и создавать вещи, которые помогают мне выражать себя.",
 
   card1Label: "О СЕБЕ",
   card1Body:
-    "Рукодельница, писательница, композитор. Вяжу, вышиваю, шью, плету браслеты и вкладываю душу в каждый проект. Добро пожаловать в мой маленький мир! 🌸",
+    "Программист, художник, писатель. Я программирую, рисую, пишу, слушаю музыку и вкладываю душу в каждый свой проект. Добро пожаловать в мой маленький мир! 🌸",
 
   card2Label: "МОЙ КАНАЛ",
   card2Body:
-    "Мастер-классы, видео о процессе и авторские саундтреки — два года творчества и продолжаю! Заходи смотреть ▶️",
-  sideName: "Феня",
-  sideSub: "ремесленник / создатель",
-  sideInfo:["🟢 создание ✨","🎬 ремесленник и ютубер","📍 возраст 16 🌸"],
-  footer:
-    "✦ сделано с ♥ для Фении ✦",
+    "Мой канал — это мой дневник, где я буду делиться своим путешествием. Заглядывайте! ▶️",
 
-  aboutIntro:"🟢 Привет! Я Феня — 16-летний творец, который любит делать вещи руками и делиться процессом с миром.",
-  card3Label:"МОЯ ИСТОРИЯ",
-  card3Body:"Я занимаюсь творчеством с самого детства. Два года назад я начал свой YouTube-канал, чтобы делиться туториалами, креативными влогами и своей жизнью — и с тех пор ни разу не пожалел об этом.",
-  card4Label:"КОНТАКТЫ",
-  card4Body:"Хочешь пообщаться, сколлаборировать или просто поздороваться? Напиши мне через любую соцсеть из сайдбара! 💌",
-  album:"альбом",
+  sideName: "Яш",
+  sideSub: "программист / создатель",
 
-  notesTitle:"Блокнот для заметок",
-  create:"создавать",
-  delete:"удалить",
+  sideInfo: [
+    "🟢 статус : создаю ✨",
+    "🎬 разработчик и создатель",
+    "📍 возраст 21 🌸"
+  ],
+
+  footer: "✦ сделано с ♥ Яшем ✦",
+
+  aboutIntro:
+    "🟢 Привет! Я Яш — 21-летний создатель, который любит делать что-то своими руками и делиться этим с миром.",
+
+  card3Label: "МОЯ ИСТОРИЯ",
+  card3Body:
+    "Я занимаюсь программированием со школьных лет. Я очень хочу исследовать мир и решать проблемы, с которыми сталкиваюсь.",
+
+  card4Label: "КОНТАКТЫ",
+  card4Body:
+    "Хотите пообщаться, сотрудничать или просто поздороваться? Найдите меня через любую социальную ссылку на боковой панели — буду рад вашему сообщению! 💌",
+
+  album: "Альбом",
+
+  notesTitle: "Блокнот",
+  create: "создать",
+  delete: "удалить",
 }
 };

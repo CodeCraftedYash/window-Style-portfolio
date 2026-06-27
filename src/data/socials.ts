@@ -8,7 +8,7 @@ export const socials:Social[] = [
   },
   {
     icon: "▶️",
-    url: "https://www.youtube.com/@fenya_2025",
+    url: "https://www.youtube.com/@columbula_2027",
     title: "YouTube",
   },
   {

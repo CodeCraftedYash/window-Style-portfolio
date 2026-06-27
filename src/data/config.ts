@@ -1,10 +1,10 @@
 
 
 export const CONFIG = {
-  name: "Fenya",
-  subtitle: "crafter / creator",
+  name: "Yash",
+  subtitle: "crafter / programmer",
 
-  youtubeUrl: "https://www.youtube.com/@fenya_2025",
+  youtubeUrl: "https://www.youtube.com/@columbula_2027",
 
   heroEmoji: "🧶 ✂️ 🎵",
 
