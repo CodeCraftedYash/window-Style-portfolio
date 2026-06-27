@@ -4,20 +4,86 @@ import { HiBars3 } from "react-icons/hi2";
 import { CgLoadbarSound } from "react-icons/cg";
 import { TbBoomFilled } from "react-icons/tb";
 import { useMusicStore } from "../../store/playerStore";
-import { musics } from "../../data/musics";
 import { IoPauseOutline } from "react-icons/io5";
-export default function MusicController() {
-  const currentIndex = useMusicStore(
-    (state) => state.currentIndex
-  );
-  const currentSong = musics[currentIndex];
-  const duration = currentSong.duration; 
-  const playSong = useMusicStore(s=>s.playSong);
-  const pauseSong = useMusicStore(s=>s.pauseSong);
-  const nextSong = useMusicStore(s=>s.nextSong); 
-  const previousSong = useMusicStore(s=>s.previousSong); 
-  const isPlaying = useMusicStore(s=>s.isPlaying);
-  const hoverStyle = "hover:scale-101 hover:brightness-105 hover:cursor-pointer";
+import { useEffect, useRef, useState} from "react";
+
+export default function MusicController({ name }: { name: string }) {
+  const currentIndex = useMusicStore((state) => state.currentIndex);
+  const playSong = useMusicStore((s) => s.playSong);
+  const pauseSong = useMusicStore((s) => s.pauseSong);
+  const resumeSong = useMusicStore((s) => s.resumeSong);
+  const nextSong = useMusicStore((s) => s.nextSong);
+  const previousSong = useMusicStore((s) => s.previousSong);
+  const isPlaying = useMusicStore((s) => s.isPlaying);
+  const sound = useMusicStore((s) => s.sound);
+  const seekSong = useMusicStore((s) => s.seekSong);
+  const duration = useMusicStore((s) => s.duration);
+  const setCurrentTime = useMusicStore((s) => s.setCurrentTime);
+  const currentTime = useMusicStore((s) => s.currentTime);
+  const volume = useMusicStore((s) => s.volume);
+  const setVolume = useMusicStore((s) => s.setVolume);
+  const [isSeeking, setIsSeeking] = useState(false);
+  const hoverStyle =
+    "hover:scale-101 hover:brightness-105 hover:cursor-pointer";
+
+  const animationRef = useRef<number | null>(null);
+  const lastTimeRef = useRef(0);
+  useEffect(() => {
+    const updateProgress = () => {
+      if (sound && isPlaying) {
+        const currentSeek = sound.seek();
+
+        if (
+          typeof currentSeek === "number" &&
+          !isSeeking &&
+          Math.abs(currentSeek - lastTimeRef.current) > 0.05
+        ) {
+          lastTimeRef.current = currentSeek;
+          setCurrentTime(currentSeek);
+        }
+
+        animationRef.current = requestAnimationFrame(updateProgress);
+      }
+    };
+
+    if (isPlaying) {
+      animationRef.current = requestAnimationFrame(updateProgress);
+    }
+
+    return () => {
+      if (animationRef.current) {
+        cancelAnimationFrame(animationRef.current);
+      }
+    };
+  }, [sound, isPlaying, isSeeking, setCurrentTime]);
+
+  // Handle user pulling or clicking on the progress bar track
+  const handleSliderChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    seekSong(Number(e.target.value));
+  };
+  // Format seconds into digital clock readable MM:SS layout structure
+  const formatTime = (secs: number) => {
+    if (isNaN(secs) || !secs) return "00:00";
+    const minutes = Math.floor(secs / 60);
+    const seconds = Math.floor(secs % 60);
+    return `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
+  };
+  // play pause toggle
+  const handlePlayResumeToggle = () => {
+    if (isPlaying) {
+      pauseSong();
+    } else if (currentTime != 0) {
+      resumeSong();
+    } else {
+      playSong(currentIndex);
+    }
+  };
+
+  const handleVolumeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setVolume(Number(e.target.value));
+  };
+
+  const songDuration = formatTime(duration);
   return (
     <div>
       <div className="w-full relative">
@@ -100,7 +166,7 @@ export default function MusicController() {
             </g>
 
             {/** central dialer */}
-            <g className={hoverStyle} onClick={()=>playSong(currentIndex)} >
+            <g className={hoverStyle} onClick={() => playSong(currentIndex)}>
               <rect
                 x="339"
                 y="300"
@@ -113,7 +179,11 @@ export default function MusicController() {
             </g>
 
             {/**upper dialer */}
-            <g filter="url(#filter3_d_156_3)" className={hoverStyle} onClick={pauseSong}>
+            <g
+              filter="url(#filter3_d_156_3)"
+              className={hoverStyle}
+              onClick={handlePlayResumeToggle}
+            >
               <mask id="path-8-inside-1_156_3" fill="white">
                 <path d="M718.575 223.21C660.331 170.642 584.48 141.848 506.025 142.523C427.57 143.198 352.225 173.294 294.895 226.856L395.509 334.546C425.863 306.187 465.754 290.253 507.293 289.895C548.832 289.538 588.992 304.783 619.83 332.616L718.575 223.21Z" />
               </mask>
@@ -145,7 +215,11 @@ export default function MusicController() {
             </g>
 
             {/** right dialer */}
-            <g filter="url(#filter4_d_156_3)" className={hoverStyle} onClick={nextSong}>
+            <g
+              filter="url(#filter4_d_156_3)"
+              className={hoverStyle}
+              onClick={nextSong}
+            >
               <mask id="path-9-inside-2_156_3" fill="white">
                 <path d="M741.141 665.676C793.734 607.456 822.561 531.617 821.92 453.161C821.279 374.706 791.216 299.349 737.678 241.995L629.945 342.562C658.29 372.928 674.207 412.827 674.547 454.366C674.886 495.905 659.624 536.058 631.778 566.884L741.141 665.676Z" />
               </mask>
@@ -165,7 +239,11 @@ export default function MusicController() {
             </g>
 
             {/**bottom dialer */}
-            <g filter="url(#filter5_d_156_3)" className={hoverStyle} onClick={pauseSong}>
+            <g
+              filter="url(#filter5_d_156_3)"
+              className={hoverStyle}
+              onClick={pauseSong}
+            >
               <mask id="path-10-inside-3_156_3" fill="white">
                 <path d="M293.839 683.594C350.92 737.421 426.125 767.865 504.576 768.903C583.027 769.941 659.011 741.498 717.497 689.201L619.259 579.339C588.293 607.028 548.063 622.088 506.526 621.538C464.99 620.988 425.172 604.869 394.95 576.37L293.839 683.594Z" />
               </mask>
@@ -187,7 +265,11 @@ export default function MusicController() {
             </g>
 
             {/**left dialer */}
-            <g filter="url(#filter6_d_156_3)" className={hoverStyle} onClick={previousSong}>
+            <g
+              filter="url(#filter6_d_156_3)"
+              className={hoverStyle}
+              onClick={previousSong}
+            >
               <mask id="path-11-inside-4_156_3" fill="white">
                 <path d="M285.5 236.011C230.463 291.927 198.416 366.462 195.699 444.873C192.982 523.284 219.792 599.859 270.825 659.451L382.765 563.588C355.744 532.036 341.55 491.493 342.988 449.978C344.427 408.462 361.394 368.999 390.534 339.393L285.5 236.011Z" />
               </mask>
@@ -791,8 +873,7 @@ export default function MusicController() {
         <div className="absolute top-[28%] left-[32%] w-[60%] h-[45%] text-white">
           <div className="flex w-full items-center justify-between">
             <h2 className="flex items-center gap-1 text-[8px] md:text-[12px] tracking-[3px] font-bold animate-pulse">
-              {isPlaying ? <FaPlay/>: <IoPauseOutline/>
-} Playing
+              {isPlaying ? <FaPlay /> : <IoPauseOutline />} Playing
             </h2>
             <div className="flex flex-nowrap gap-1 bg-[#2c65a1d3] px-4 rounded-xl w-fit  text-[8px] md:text-[14px] mr-1 mt-1">
               <TbBoomFilled />
@@ -801,11 +882,35 @@ export default function MusicController() {
             </div>
           </div>
           <div className="absolute top-1/2 left-1/2 -translate-1/2 text-center text-[16px] md:text-[30px] font-bold">
-            {duration}
+            {songDuration}
           </div>
           <div className="absolute bottom-0 tracking-[2px] text-[8px] md:text-[13px] text-center w-full">
-            Artist - Fenya
+            Artist - {name}
           </div>
+        </div>
+
+        <div className="absolute top-1/2 left-[54%] h-[70%] sm:h-[82%] w-[55%] -translate-1/2 flex flex-col gap-20">
+          <input
+            type="range"
+            min={0}
+            max={duration}
+            step={0.1}
+            value={currentTime}
+            onPointerDown={() => setIsSeeking(true)}
+            onPointerUp={() => setIsSeeking(false)}
+            onPointerCancel={() => setIsSeeking(false)}
+            onChange={handleSliderChange}
+            className=" flex-1 h-1 w-full opacity-50"
+          />
+          <input
+            type="range"
+            min={0}
+            max={1}
+            step={0.1}
+            value={volume}
+            onChange={handleVolumeChange}
+            className=" flex-1 h-2 w-full opacity-50"
+          />
         </div>
       </div>
     </div>

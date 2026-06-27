@@ -9,6 +9,7 @@ type props = {
   language: "en" | "ru";
 };
 const MusicPage = ({ t, language = "en" }: props) => {
+  const name = t.sideName;
 const currentIndex = useMusicStore(
   (state) => state.currentIndex
 );
@@ -43,7 +44,7 @@ const isPlaying = useMusicStore(s=>s.isPlaying);
             ))}
           </div>
           <div className="h-1 w-full"></div>
-          <MusicController />
+          <MusicController name={name}/>
         </div>
       </div>
     </div>

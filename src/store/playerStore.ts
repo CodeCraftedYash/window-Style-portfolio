@@ -8,76 +8,101 @@ interface MusicState {
   sound: Howl | null;
   currentIndex: number;
   isPlaying: boolean;
+  currentTime: number;
+  duration: number;
+  volume: number;
 
   playSong: (index: number) => void;
   pauseSong: () => void;
+  resumeSong: () => void;
   nextSong: () => void;
   previousSong: () => void;
+  setCurrentTime: (time: number) => void;
+  seekSong: (time: number) => void;
+  setVolume: (volume: number) => void;
 }
 
-export const useMusicStore = create<MusicState>(
-  (set, get) => ({
-    sound: null,
-    currentIndex: 0,
-    isPlaying: false,
+export const useMusicStore = create<MusicState>((set, get) => ({
+  sound: null,
+  currentIndex: 0,
+  isPlaying: false,
+  currentTime: 0,
+  duration: 0,
+  volume: 1,
 
-    playSong: (index) => {
-      console.log("received", index);
-      const current = get().sound;
+  playSong: (index) => {
+    const current = get().sound;
 
-      current?.stop();
+    current?.unload();
 
-      const song = musics[index];
- console.log("song", song);
+    const song = musics[index];
 
-      const sound = new Howl({
-        src: [song.src],
-        html5: true,
+    const sound = new Howl({
+      src: [song.src],
+      html5: true,
+      onload: () => {
+        set({ duration: sound.duration() });
+      },
+      onend: () => {
+        get().nextSong();
+      },
+    });
+    const volume = get().volume;
+    sound.volume(volume);
+    sound.play();
 
-        onend: () => {
-          get().nextSong();
-        },
-      });
+    set({
+      sound,
+      currentIndex: index,
+      isPlaying: true,
+      currentTime: 0,
+    });
+  },
 
-      sound.play();
+  pauseSong: () => {
+    const sound = get().sound;
 
-      set({
-        sound,
-        currentIndex: index,
-        isPlaying: true,
-      });
-    },
+    if (!sound) return;
 
-    pauseSong: () => {
-      const sound = get().sound;
+    sound.pause();
 
-      if (!sound) return;
+    set({
+      isPlaying: false,
+    });
+  },
+  resumeSong: () => {
+    const sound = get().sound;
+    if (!sound) return;
+    sound.play();
+    set({ isPlaying: true });
+  },
+  nextSong: () => {
+    const next = (get().currentIndex + 1) % musics.length;
 
-      sound.pause();
+    get().playSong(next);
+  },
 
-      set({
-        isPlaying: false,
-      });
-    },
+  previousSong: () => {
+    const current = get().currentIndex;
 
-    nextSong: () => {
-      const next =
-        (get().currentIndex + 1) %
-        musics.length;
+    const prev = current === 0 ? musics.length - 1 : current - 1;
 
-      get().playSong(next);
-    },
+    get().playSong(prev);
+  },
+  setCurrentTime: (time) => set({ currentTime: time }),
 
-    previousSong: () => {
-      const current =
-        get().currentIndex;
+  seekSong: (time) => {
+    const sound = get().sound;
+    if (!sound) return;
+    sound.seek(time);
+    set({ currentTime: time });
+  },
 
-      const prev =
-        current === 0
-          ? musics.length - 1
-          : current - 1;
-
-      get().playSong(prev);
-    },
-  })
-);
+  setVolume: (volume) => {
+    const sound = get().sound;
+    if (sound) {
+      sound.volume(volume);
+    }
+    set({ volume });
+  },
+}));
